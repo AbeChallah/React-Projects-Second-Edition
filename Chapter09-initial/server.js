@@ -31,7 +31,7 @@ server.post('/api/login', async (req, res) => {
   }
 });
 
-server.use(middlewares);
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
 server.use(jsonServer.bodyParser);
 server.use((req, res, next) => {
   if (req.method === 'POST') {
